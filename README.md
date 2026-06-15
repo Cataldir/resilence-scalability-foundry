@@ -29,7 +29,7 @@ tenant, region, model, and deployment mode before making an operational decision
 ## Quick Start
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
