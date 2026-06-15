@@ -1,0 +1,24 @@
+<policies>
+  <inbound>
+    <base />
+    <set-variable name="route-name" value="managed-chat-primary" />
+    <choose>
+      <when condition="@(context.Request.Headers.ContainsKey(&quot;x-use-fallback-placeholder&quot;))">
+        <set-variable name="route-name" value="self-hosted-chat-fallback" />
+      </when>
+    </choose>
+    <set-header name="x-route-name" exists-action="override">
+      <value>@((string)context.Variables[&quot;route-name&quot;])</value>
+    </set-header>
+    <set-backend-service base-url="https://placeholder-gateway.example.invalid" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

@@ -1,0 +1,12 @@
+default_action: reject
+rules:
+  - source: managed-chat-primary
+    allowed_fallbacks: [self-hosted-chat-fallback]
+    allowed_failure_reasons: [circuit_open, bulkhead_rejected, backpressure_rejected, simulated_failure]
+    required_capabilities: [chat]
+    max_attempts: 2
+  - source: self-hosted-chat-fallback
+    allowed_fallbacks: [managed-chat-primary]
+    allowed_failure_reasons: [circuit_open]
+    required_capabilities: [chat]
+    max_attempts: 2

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-open-model-placeholder
+  namespace: model-serving-placeholder
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-open-model-placeholder
+  template:
+    metadata:
+      labels:
+        app: vllm-open-model-placeholder
+    spec:
+      containers:
+        - name: vllm
+          image: registry.example.invalid/vllm-open-model:placeholder
+          args:
+            - --model
+            - open-model-placeholder
+            - --served-model-name
+            - open-model-placeholder
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "4"
+              memory: 16Gi
+            limits:
+              cpu: "4"
+              memory: 16Gi

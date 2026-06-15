@@ -1,0 +1,28 @@
+name: public-workshop-capacity-intake
+traffic_classes:
+  - name: interactive-chat
+    requests_per_minute: 90
+    average_prompt_tokens: 1200
+    average_completion_tokens: 600
+    concurrency_multiplier: 1.2
+    safety_margin: 0.30
+    expected_latency_ms: 1200
+  - name: batch-summarization
+    requests_per_minute: 30
+    average_prompt_tokens: 3200
+    average_completion_tokens: 800
+    concurrency_multiplier: 1.0
+    safety_margin: 0.25
+    expected_latency_ms: 2500
+candidate_endpoints:
+  - name: managed-chat-primary
+    estimated_requests_per_minute: 120
+    estimated_tokens_per_minute: 180000
+    max_concurrent_requests: 4
+  - name: self-hosted-chat-fallback
+    estimated_requests_per_minute: 60
+    estimated_tokens_per_minute: 90000
+    max_concurrent_requests: 2
+notes:
+  - Replace values with measurements from the target tenant, region, model, and deployment mode.
+  - Treat this report as planning evidence, not a platform commitment.

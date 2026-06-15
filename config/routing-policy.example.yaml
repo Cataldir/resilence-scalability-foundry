@@ -1,0 +1,41 @@
+strategy: priority
+endpoints:
+  - name: managed-chat-primary
+    model_family: general-chat
+    deployment_mode: managed
+    region: validate-target-region
+    priority: 1
+    weight: 3
+    enabled: true
+    max_concurrent_requests: 4
+    estimated_requests_per_minute: 120
+    estimated_tokens_per_minute: 180000
+    base_latency_ms: 800
+    failure_rate: 0.0
+    capabilities: [chat, summarize]
+  - name: self-hosted-chat-fallback
+    model_family: open-chat
+    deployment_mode: self_hosted
+    region: validate-target-region
+    priority: 2
+    weight: 1
+    enabled: true
+    max_concurrent_requests: 2
+    estimated_requests_per_minute: 60
+    estimated_tokens_per_minute: 90000
+    base_latency_ms: 1200
+    failure_rate: 0.0
+    capabilities: [chat]
+  - name: managed-embedding
+    model_family: embedding
+    deployment_mode: managed
+    region: validate-target-region
+    priority: 1
+    weight: 1
+    enabled: true
+    max_concurrent_requests: 6
+    estimated_requests_per_minute: 240
+    estimated_tokens_per_minute: 240000
+    base_latency_ms: 350
+    failure_rate: 0.0
+    capabilities: [embed]
