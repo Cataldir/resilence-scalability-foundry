@@ -1,0 +1,237 @@
+<mxfile host="app.diagrams.net" agent="GitHub Copilot" version="24.7.17">
+  <diagram id="context" name="C4 Context">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ctx-title" value="C4 Context - AI Foundry Resilience Reference" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="720" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-client" value="Application workload&lt;br&gt;interactive or batch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="190" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-reviewer" value="Architect or platform reviewer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="360" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-boundary" value="Reference architecture boundary" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="120" width="450" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-gateway" value="AI inference gateway&lt;br&gt;stable contract, policy-owned routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="190" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-evidence" value="Telemetry and evidence store&lt;br&gt;routing, fallback, rejection, recovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="410" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-harness" value="Validation harness&lt;br&gt;local deterministic simulator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="440" y="310" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-primary" value="Managed AI Foundry endpoint&lt;br&gt;primary region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="900" y="120" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-secondary" value="Managed AI Foundry endpoint&lt;br&gt;secondary region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="900" y="260" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-open" value="Self-hosted open model endpoint&lt;br&gt;validated deployment mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="900" y="410" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-client-gateway" value="request" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="ctx-client" target="ctx-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-review" value="reviews diagrams, policy, evidence" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="ctx-reviewer" target="ctx-boundary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-primary" value="primary route" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="ctx-gateway" target="ctx-primary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-secondary" value="approved regional fallback" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="ctx-gateway" target="ctx-secondary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-open" value="approved open-model fallback" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="ctx-gateway" target="ctx-open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-telemetry" value="decision events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="ctx-gateway" target="ctx-evidence">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-edge-harness" value="synthetic telemetry" style="endArrow=block;html=1;rounded=0;dashed=1;" edge="1" parent="1" source="ctx-harness" target="ctx-evidence">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="container" name="C4 Container">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="con-title" value="C4 Container - Gateway-Owned Resilience" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="con-client" value="Client application&lt;br&gt;one inference contract" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="230" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="con-boundary" value="AI inference gateway" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="320" y="120" width="500" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="con-api" value="Gateway API&lt;br&gt;request intake and response contract" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="170" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="con-policy" value="Routing and fallback policy&lt;br&gt;priority, capability, allowed reasons" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="300" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="con-controls" value="Resilience controls&lt;br&gt;circuit breaker, bulkhead, backpressure" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="610" y="300" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="con-telemetry" value="Telemetry emitter&lt;br&gt;decision trail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="465" y="430" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="con-primary" value="Managed model endpoint&lt;br&gt;primary region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="940" y="120" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="con-secondary" value="Managed model endpoint&lt;br&gt;secondary region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="940" y="260" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="con-open" value="Self-hosted open model endpoint&lt;br&gt;validated runtime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="940" y="400" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="con-capacity" value="Capacity evidence workflow&lt;br&gt;intake, report, proof-of-capacity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="430" y="610" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-client" value="request" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-client" target="con-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-policy" value="load policy" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-api" target="con-policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-controls" value="guard attempt" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-api" target="con-controls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-primary" value="primary" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-controls" target="con-primary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-secondary" value="regional fallback" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-controls" target="con-secondary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-open" value="open-model fallback" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-controls" target="con-open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-telemetry" value="events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-controls" target="con-telemetry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-capacity" value="evidence" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="con-telemetry" target="con-capacity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="con-edge-feedback" value="policy updates after validation" style="endArrow=block;html=1;rounded=0;dashed=1;" edge="1" parent="1" source="con-capacity" target="con-policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="component" name="Gateway Component">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cmp-title" value="C4 Component - Gateway Policy Layer" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-request" value="Inbound request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-classifier" value="Request classifier&lt;br&gt;capability and workload class" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="280" y="240" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-resolver" value="Policy resolver&lt;br&gt;route order and fallback eligibility" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="520" y="240" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-pressure" value="Backpressure guard&lt;br&gt;queue and utilization thresholds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="780" y="120" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-breaker" value="Circuit breaker registry&lt;br&gt;closed, open, half-open" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="780" y="250" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-bulkhead" value="Bulkhead manager&lt;br&gt;per-path concurrency limits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="780" y="380" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-executor" value="Endpoint executor&lt;br&gt;bounded call attempt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="250" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-fallback" value="Fallback evaluator&lt;br&gt;allowed reason and attempt budget" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="530" y="500" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-response" value="Response or controlled rejection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="460" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-events" value="Telemetry writer&lt;br&gt;decision trail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="820" y="610" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp-edge-1" value="" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-request" target="cmp-classifier"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-2" value="" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-classifier" target="cmp-resolver"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-3" value="guard" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-resolver" target="cmp-pressure"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-4" value="guard" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-pressure" target="cmp-breaker"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-5" value="guard" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-breaker" target="cmp-bulkhead"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-6" value="attempt" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-bulkhead" target="cmp-executor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-7" value="success" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-executor" target="cmp-response"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-8" value="eligible failure" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-executor" target="cmp-fallback"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-9" value="approved fallback" style="endArrow=block;html=1;rounded=0;dashed=1;" edge="1" parent="1" source="cmp-fallback" target="cmp-resolver"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-10" value="events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-pressure" target="cmp-events"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-11" value="events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-breaker" target="cmp-events"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-12" value="events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-bulkhead" target="cmp-events"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-13" value="events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-executor" target="cmp-events"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cmp-edge-14" value="events" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="cmp-fallback" target="cmp-events"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="fallback" name="Regional Fallback">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fb-title" value="Deployment View - Regional and Open-Model Fallback" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="760" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-region-a" value="validate-target-region-a" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="120" width="340" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-region-b" value="validate-target-region-b" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="530" y="120" width="340" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-open-zone" value="validated open-model runtime" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="990" y="120" width="300" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-ingress" value="Gateway ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="145" y="190" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-gateway-a" value="Gateway policy runtime&lt;br&gt;primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="135" y="300" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-foundry-a" value="Managed Foundry deployment&lt;br&gt;primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="135" y="430" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-gateway-b" value="Gateway policy runtime&lt;br&gt;regional fallback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="595" y="260" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-foundry-b" value="Managed Foundry deployment&lt;br&gt;secondary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="595" y="410" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-open-gateway" value="Open-model serving gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="260" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-open-endpoint" value="Self-hosted model endpoint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="410" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-telemetry" value="Shared telemetry and evidence&lt;br&gt;fallback, rejection, recovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="515" y="630" width="330" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-edge-1" value="request" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="fb-ingress" target="fb-gateway-a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-2" value="primary" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="fb-gateway-a" target="fb-foundry-a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-3" value="approved regional fallback" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="fb-gateway-a" target="fb-gateway-b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-4" value="secondary" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="fb-gateway-b" target="fb-foundry-b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-5" value="approved open-model fallback" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="fb-gateway-a" target="fb-open-gateway"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-6" value="serve degraded mode" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="fb-open-gateway" target="fb-open-endpoint"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-7" value="decision events" style="endArrow=block;html=1;rounded=0;dashed=1;" edge="1" parent="1" source="fb-gateway-a" target="fb-telemetry"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-8" value="decision events" style="endArrow=block;html=1;rounded=0;dashed=1;" edge="1" parent="1" source="fb-gateway-b" target="fb-telemetry"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="fb-edge-9" value="decision events" style="endArrow=block;html=1;rounded=0;dashed=1;" edge="1" parent="1" source="fb-open-gateway" target="fb-telemetry"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

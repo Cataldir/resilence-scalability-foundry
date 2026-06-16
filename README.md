@@ -1,17 +1,32 @@
-# Foundry Resilience and Scalability Simulator
+# Azure AI Foundry Resilience Reference Architecture
 
-This repository is a public-safe scaffold for planning Azure AI Foundry
-resilience, gateway routing, fallback behavior, and open model capacity tests.
-It uses synthetic examples only. The simulator runs locally, requires no cloud
-credentials, and makes no outbound network calls.
+This repository is a public-safe reference architecture for reviewing Azure AI
+Foundry resilience, gateway-owned routing, regional fallback, open-model
+fallback, bulkhead isolation, backpressure, telemetry, and evidence-based
+capacity planning.
+
+The Python simulator is included as a validation harness for the architecture.
+It is not the primary artifact, not a production implementation, and not a cloud
+deployment guide. It runs locally, requires no cloud credentials, and makes no
+outbound network calls.
 
 The repository path intentionally follows the requested public repo spelling:
 `resilence-scalability-foundry`.
 
 ## What Is Included
 
-- Deterministic Python simulator for gateway routing, fallback, circuit breaker,
-  bulkhead isolation, backpressure, capacity estimation, and JSONL telemetry.
+- Public-safe architecture documentation for AI gateway routing, regional
+  fallback, cross-provider/open-model fallback, batch protection, recovery, and
+  capacity evidence.
+- C4 Context, Container, Component, and regional fallback views in
+  `docs/architecture.md`.
+- Editable Draw.io source under `docs/diagrams/` for architecture review and
+  slide reuse.
+- Resilience invariants and pattern notes covering API Gateway, Circuit Breaker,
+  Bulkhead, Backpressure, Observable Degradation, and evidence-before-scaling.
+- Deterministic Python validation harness for gateway routing, fallback, circuit
+  breaker, bulkhead isolation, backpressure, capacity estimation, and JSONL
+  telemetry.
 - CLI commands for running a local scenario and generating a capacity report.
 - Public-safe YAML examples for routing, fallback, workload intake, and scenario
   simulation.
@@ -26,7 +41,20 @@ nonpublic hostnames, real cloud identifiers, credentials, or exact capacity
 promises. All capacity values here are illustrative. Validate in the target
 tenant, region, model, and deployment mode before making an operational decision.
 
-## Quick Start
+## Architecture Review Path
+
+1. Start with `docs/architecture.md` for the reference architecture, C4 views,
+  fallback implementation model, usage flows, and review checklist.
+2. Open `docs/diagrams/foundry-resilience-reference.drawio` in diagrams.net or
+  Draw.io for editable C4 and regional fallback diagrams.
+3. Review `docs/patterns.md` for the resilience invariants, pattern rationale,
+  trade-offs, and public-safe guarantees.
+4. Use `docs/proof-of-capacity-test-plan.md` and `docs/capacity-planning.md` to
+  plan target-environment validation before scaling decisions.
+5. Run the local simulator only when you want deterministic evidence that a
+  proposed routing or fallback policy behaves as expected.
+
+## Validation Harness Quick Start
 
 ```powershell
 py -3.13 -m venv .venv
@@ -54,11 +82,18 @@ Run the public safety scan:
 python tools/validate_public_safety.py --root .
 ```
 
-## Design Principles
+## Architecture Principles
 
-- Local first: deterministic behavior without live services.
+- Reference first: documentation and diagrams are the review surface; code is
+  supporting evidence.
 - Gateway owned: routing and fallback policy stay outside application code.
-- Evidence before scaling: capacity plans must be backed by target environment
+- Explicit fallback: regional and open-model fallback paths must be approved by
+  policy, capability, and failure reason.
+- Isolated degradation: circuit breakers, bulkheads, and backpressure prevent one
+  failing endpoint or workload class from consuming the whole path.
+- Observable by default: routing, fallback, rejection, and recovery decisions
+  must be visible in telemetry.
+- Evidence before scaling: capacity plans must be backed by target-environment
   measurement.
 - Placeholders only: templates are illustrative and must be adapted safely.
 

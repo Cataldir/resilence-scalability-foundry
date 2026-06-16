@@ -30,3 +30,15 @@ def test_public_safety_scan_detects_private_customer_token(tmp_path: Path) -> No
 
     assert findings
     assert findings[0].label == "restricted-customer-short"
+
+
+def test_public_safety_scan_detects_private_token_in_drawio(tmp_path: Path) -> None:
+    restricted = "".join(("Sa", "fra"))
+    sample = tmp_path / "architecture.drawio"
+    sample.write_text(f"<mxfile><diagram>{restricted}</diagram></mxfile>", encoding="utf-8")
+
+    findings = scan(tmp_path)
+
+    assert findings
+    assert findings[0].path == sample
+    assert findings[0].label == "restricted-customer-short"

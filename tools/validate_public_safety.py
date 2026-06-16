@@ -11,6 +11,7 @@ TEXT_SUFFIXES = {
     "",
     ".bicep",
     ".cfg",
+    ".drawio",
     ".example",
     ".ini",
     ".md",

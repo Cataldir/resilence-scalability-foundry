@@ -25,3 +25,6 @@ Run the public safety scanner before publishing or reusing these materials:
 ```powershell
 python tools/validate_public_safety.py --root .
 ```
+
+The scanner includes Markdown, YAML, Python, templates, and editable `.drawio`
+diagram sources so architecture artifacts are checked before public reuse.
